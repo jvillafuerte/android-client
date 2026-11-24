@@ -26,6 +26,8 @@ VARIANT=universal
 BUILD_TOOLS="${BUILD_TOOLS:-$HOME/Library/Android/sdk/build-tools/36.0.0}"
 SERVER="${APKCAST_SERVER:-https://releases.juanjavier.xyz}"
 MAX_APK_BYTES=$((256 * 1024 * 1024))
+# The universal APK is ~228 MB; the CLI's publish default (2m) is too short.
+PUBLISH_TIMEOUT="${APKCAST_PUBLISH_TIMEOUT:-15m}"
 
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 if [ -z "${JAVA_HOME:-}" ] && [ -x /usr/libexec/java_home ]; then
@@ -112,7 +114,7 @@ notes="build/release/notes-$code.md"
 printf '%s\n' "${NOTES:-NetBird $name ($code).}" > "$notes"
 
 apkcast release publish --app "$APP" --version-code "$code" --version-name "$name" --channel "$CHANNEL" \
-  --notes-file "$notes" "$asset" --json
+  --timeout "$PUBLISH_TIMEOUT" --notes-file "$notes" "$asset" --json
 
 # What the TV will be served: the new version, its file downloadable with the right size.
 latest=$(curl -fsS "$SERVER/api/v1/apps/$APP/latest?variant=$VARIANT&channel=$CHANNEL")
