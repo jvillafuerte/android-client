@@ -237,12 +237,15 @@
     <string name="session_banner_expires_soon">A munkamenet kevesebb mint egy perc múlva lejár</string>
     <string name="session_banner_hint">Koppintson a munkamenet meghosszabbításához</string>
     <plurals name="session_banner_expires_minutes">
+        <item quantity="one">A munkamenet %1$d perc múlva lejár</item>
         <item quantity="other">A munkamenet %1$d perc múlva lejár</item>
     </plurals>
     <plurals name="session_banner_expires_hours">
+        <item quantity="one">A munkamenet %1$d óra múlva lejár</item>
         <item quantity="other">A munkamenet %1$d óra múlva lejár</item>
     </plurals>
     <plurals name="session_banner_expires_days">
+        <item quantity="one">A munkamenet %1$d nap múlva lejár</item>
         <item quantity="other">A munkamenet %1$d nap múlva lejár</item>
     </plurals>
     <string name="ssh_terminal_title">SSH-terminál</string>

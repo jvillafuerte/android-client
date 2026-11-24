@@ -153,7 +153,7 @@ public class VPNService extends android.net.VpnService {
                 this,
                 stopEngineReceiver,
                 filter,
-                Context.RECEIVER_NOT_EXPORTED
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
         );
 
         // The OS reports a changed managed configuration only to a registered
@@ -171,7 +171,7 @@ public class VPNService extends android.net.VpnService {
                 this,
                 mdmPolicyReceiver,
                 new android.content.IntentFilter(Intent.ACTION_APPLICATION_RESTRICTIONS_CHANGED),
-                Context.RECEIVER_NOT_EXPORTED
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
         );
     }
 

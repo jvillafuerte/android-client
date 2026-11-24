@@ -1,5 +1,6 @@
 package io.netbird.client;
 
+import android.annotation.SuppressLint;
 import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
@@ -81,6 +82,7 @@ public class NetbirdTileService extends TileService {
         unbindFromVpnService();
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated") // Intent overload is required below API 34.
     @Override
     public void onClick() {
         super.onClick();
